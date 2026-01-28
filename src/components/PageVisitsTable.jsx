@@ -10,7 +10,7 @@ const PageVisitsTable = ({ data }) => {
             <th style={{ padding: '12px' }}>Page</th>
             <th style={{ padding: '12px' }}>Visits</th>
 
-            <th style={{ padding: '12px' }}>Bounce Rate</th>
+  
           </tr>
         </thead>
         <tbody>
@@ -30,7 +30,7 @@ const PageVisitsTable = ({ data }) => {
               </td>
               <td style={{ padding: '12px' }}>{row.visits}</td>
 
-              <td style={{ padding: '12px' }}>{row.bounce}</td>
+            
             </tr>
           ))}
         </tbody>

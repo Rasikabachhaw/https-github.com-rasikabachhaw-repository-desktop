@@ -1,19 +1,41 @@
 import React, { useState } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
 
-const Login = ({ onLogin }) => {
+const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const navigate = useNavigate();
+  const { login } = useAuth();
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    
     if (!email || !password) {
       setError('Please enter email and password');
       return;
     }
+    
+    setLoading(true);
     setError('');
-    onLogin();
+    
+    try {
+      const response = await login(email, password);
+      
+      if (response.success) {
+        navigate('/dashboard');
+      } else {
+        setError(response.message || 'Login failed');
+      }
+    } catch (err) {
+      setError(err.message || 'An error occurred during login');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -143,9 +165,16 @@ const Login = ({ onLogin }) => {
               <input type="checkbox" />
               Remember me
             </label>
-            <span style={{ color: '#2563eb', cursor: 'pointer' }}>
+            <Link
+              to="/forgot-password"
+              style={{
+                color: '#2563eb',
+                cursor: 'pointer',
+                textDecoration: 'none'
+              }}
+            >
               Forgot password?
-            </span>
+            </Link>
           </div>
 
           {error && (
@@ -166,20 +195,21 @@ const Login = ({ onLogin }) => {
 
           <button
             type="submit"
+            disabled={loading}
             style={{
               width: '100%',
               padding: '14px',
               borderRadius: '12px',
               border: 'none',
-              background: 'linear-gradient(135deg, #2563eb, #1e40af)',
+              background: loading ? '#9ca3af' : 'linear-gradient(135deg, #2563eb, #1e40af)',
               color: '#fff',
               fontSize: '15px',
               fontWeight: '800',
-              cursor: 'pointer',
+              cursor: loading ? 'not-allowed' : 'pointer',
               letterSpacing: '0.5px'
             }}
           >
-            SIGN IN
+            {loading ? 'Signing In...' : 'SIGN IN'}
           </button>
         </form>
 
@@ -187,6 +217,27 @@ const Login = ({ onLogin }) => {
         <div
           style={{
             marginTop: '26px',
+            textAlign: 'center',
+            fontSize: '14px',
+            color: '#6b7280'
+          }}
+        >
+          Don't have an account?{' '}
+          <Link
+            to="/register"
+            style={{
+              color: '#2563eb',
+              fontWeight: '600',
+              textDecoration: 'none'
+            }}
+          >
+            Sign Up
+          </Link>
+        </div>
+
+        <div
+          style={{
+            marginTop: '16px',
             textAlign: 'center',
             fontSize: '12px',
             color: '#9ca3af'

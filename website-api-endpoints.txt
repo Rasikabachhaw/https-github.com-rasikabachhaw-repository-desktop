@@ -1,0 +1,228 @@
+# getnaukri.co Website API Endpoints for Desktop Admin Panel
+
+## API Structure Overview
+
+Base URL: https://getnaukri.co/api
+Authentication: API Key in X-API-Key header
+
+## Required Endpoints
+
+### 1. Health Check Endpoint
+**GET /api/health**
+Response:
+```json
+{
+  "status": "online",
+  "timestamp": "2024-01-21T10:30:00Z",
+  "version": "1.0.0"
+}
+```
+
+### 2. Real-time Statistics
+**GET /api/analytics/stats**
+Response:
+```json
+{
+  "totalVisits": 15420,
+  "uniqueVisitors": 12300,
+  "bounceRate": "28%",
+  "avgSessionDuration": "2m 15s",
+  "pageViews": 38500,
+  "pagesPerSession": "2.5",
+  "newUsers": "22%"
+}
+```
+
+### 3. Daily Visits Data
+**GET /api/analytics/daily-visits?days=7**
+Response:
+```json
+[
+  { "name": "Mon", "visits": 2450, "unique": 1890, "newUsers": 650 },
+  { "name": "Tue", "visits": 2890, "unique": 2100, "newUsers": 720 },
+  { "name": "Wed", "visits": 3200, "unique": 2450, "newUsers": 800 },
+  { "name": "Thu", "visits": 2980, "unique": 2200, "newUsers": 750 },
+  { "name": "Fri", "visits": 2650, "unique": 1980, "newUsers": 680 },
+  { "name": "Sat", "visits": 1800, "unique": 1450, "newUsers": 420 },
+  { "name": "Sun", "visits": 1450, "unique": 1180, "newUsers": 350 }
+]
+```
+
+### 4. Monthly Visits Data
+**GET /api/analytics/monthly-visits?months=6**
+Response:
+```json
+[
+  { "name": "Jan", "visits": 15420, "unique": 12300, "growth": "+12%" },
+  { "name": "Feb", "visits": 18900, "unique": 15200, "growth": "+22%" },
+  { "name": "Mar", "visits": 22100, "unique": 17800, "growth": "+17%" },
+  { "name": "Apr", "visits": 19800, "unique": 15900, "growth": "-10%" },
+  { "name": "May", "visits": 24500, "unique": 19600, "growth": "+24%" },
+  { "name": "Jun", "visits": 28700, "unique": 23100, "growth": "+17%" }
+]
+```
+
+### 5. Hourly Visits Data
+**GET /api/analytics/hourly-visits**
+Response:
+```json
+[
+  { "time": "00:00", "visits": 120, "unique": 95 },
+  { "time": "01:00", "visits": 85, "unique": 68 },
+  { "time": "02:00", "visits": 45, "unique": 36 },
+  { "time": "03:00", "visits": 32, "unique": 25 },
+  { "time": "04:00", "visits": 38, "unique": 30 },
+  { "time": "05:00", "visits": 95, "unique": 76 },
+  { "time": "06:00", "visits": 245, "unique": 196 },
+  { "time": "07:00", "visits": 480, "unique": 384 },
+  { "time": "08:00", "visits": 890, "unique": 712 },
+  { "time": "09:00", "visits": 1180, "unique": 944 },
+  { "time": "10:00", "visits": 1090, "unique": 872 },
+  { "time": "11:00", "visits": 1020, "unique": 816 },
+  { "time": "12:00", "visits": 940, "unique": 752 },
+  { "time": "13:00", "visits": 1120, "unique": 896 },
+  { "time": "14:00", "visits": 1280, "unique": 1024 },
+  { "time": "15:00", "visits": 1210, "unique": 968 },
+  { "time": "16:00", "visits": 1080, "unique": 864 },
+  { "time": "17:00", "visits": 920, "unique": 736 },
+  { "time": "18:00", "visits": 680, "unique": 544 },
+  { "time": "19:00", "visits": 510, "unique": 408 },
+  { "time": "20:00", "visits": 390, "unique": 312 },
+  { "time": "21:00", "visits": 280, "unique": 224 },
+  { "time": "22:00", "visits": 190, "unique": 152 },
+  { "time": "23:00", "visits": 145, "unique": 116 }
+]
+```
+
+### 6. Page Visit Statistics
+**GET /api/analytics/page-visits?limit=10**
+Response:
+```json
+[
+  {
+    "page": "Home Page",
+    "url": "https://getnaukri.co/",
+    "visits": 15420,
+    "unique": 12300,
+    "bounce": "28%",
+    "avgTime": "2m 15s"
+  },
+  {
+    "page": "Find Jobs",
+    "url": "https://getnaukri.co/find-jobs",
+    "visits": 8930,
+    "unique": 7200,
+    "bounce": "35%",
+    "avgTime": "3m 02s"
+  },
+  {
+    "page": "About Us",
+    "url": "https://getnaukri.co/about-us",
+    "visits": 6750,
+    "unique": 5800,
+    "bounce": "22%",
+    "avgTime": "1m 45s"
+  },
+  {
+    "page": "Contact",
+    "url": "https://getnaukri.co/contact",
+    "visits": 4200,
+    "unique": 3500,
+    "bounce": "40%",
+    "avgTime": "1m 20s"
+  },
+  {
+    "page": "Blog",
+    "url": "https://blogs.getnaukri.co/",
+    "visits": 3800,
+    "unique": 2900,
+    "bounce": "45%",
+    "avgTime": "2m 30s"
+  }
+]
+```
+
+### 7. User Engagement Metrics
+**GET /api/analytics/user-engagement**
+Response:
+```json
+{
+  "returningUsers": "65%",
+  "averagePagesPerSession": 2.3,
+  "averageSessionDuration": "2m 45s",
+  "scrollDepth": "58%",
+  "clickThroughRate": "12%"
+}
+```
+
+### 8. Traffic Sources
+**GET /api/analytics/traffic-sources**
+Response:
+```json
+[
+  { "source": "Direct", "visits": 35, "percentage": "35%" },
+  { "source": "Google Search", "visits": 28, "percentage": "28%" },
+  { "source": "Social Media", "visits": 15, "percentage": "15%" },
+  { "source": "Referral", "visits": 12, "percentage": "12%" },
+  { "source": "Email", "visits": 7, "percentage": "7%" },
+  { "source": "Other", "visits": 3, "percentage": "3%" }
+]
+```
+
+### 9. Geographic Data
+**GET /api/analytics/geographic**
+Response:
+```json
+[
+  { "country": "India", "visits": 45, "percentage": "45%" },
+  { "country": "USA", "visits": 18, "percentage": "18%" },
+  { "country": "UK", "visits": 12, "percentage": "12%" },
+  { "country": "Canada", "visits": 8, "percentage": "8%" },
+  { "country": "Australia", "visits": 6, "percentage": "6%" },
+  { "country": "Other", "visits": 11, "percentage": "11%" }
+]
+```
+
+## API Key Authentication
+
+Header: `X-API-Key: YOUR_API_KEY_HERE`
+
+## Rate Limiting
+- 1000 requests per hour per API key
+- 429 Too Many Requests response when limit exceeded
+
+## Error Responses
+
+401 Unauthorized:
+```json
+{
+  "error": "Invalid or missing API key",
+  "code": "UNAUTHORIZED"
+}
+```
+
+429 Too Many Requests:
+```json
+{
+  "error": "Rate limit exceeded",
+  "code": "RATE_LIMIT_EXCEEDED",
+  "retryAfter": 3600
+}
+```
+
+500 Internal Server Error:
+```json
+{
+  "error": "Internal server error",
+  "code": "INTERNAL_ERROR"
+}
+```
+
+## Implementation Notes
+
+1. Store analytics data in your database with timestamps
+2. Cache frequently accessed data (Redis recommended)
+3. Implement proper rate limiting
+4. Log all API requests for monitoring
+5. Use HTTPS for all API communications
+6. Validate API keys against your user database
